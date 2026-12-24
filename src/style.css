@@ -1,0 +1,35 @@
+.glider {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Any distance takes the same time, and leaving waits, so crossing the gap between two rows doesn't blink. */
+.glider-highlight {
+  --_travel: var(--glider-duration, 200ms) cubic-bezier(0.1, 0.1, 0.25, 1);
+
+  position: absolute;
+  inset: 0 calc(var(--glider-reach, 0px) * -1) auto;
+  z-index: -1;
+  border-radius: var(--glider-radius, 10px);
+  background: var(--glider-color, color-mix(in srgb, currentColor 6%, transparent));
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    translate var(--_travel),
+    height var(--_travel),
+    opacity 150ms ease-out var(--glider-wait, 100ms);
+}
+
+.glider-highlight[data-shown] {
+  opacity: 1;
+  transition:
+    translate var(--_travel),
+    height var(--_travel),
+    opacity 100ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glider-highlight {
+    --_travel: 0s;
+  }
+}

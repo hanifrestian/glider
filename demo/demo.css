@@ -1,0 +1,4 @@
+body { display: grid; place-items: center; min-height: 100vh; margin: 0; font: 15px/20px system-ui; }
+.folders { width: 240px; }
+ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+a { display: block; padding: 10px 12px; color: inherit; text-decoration: none; }
