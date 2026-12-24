@@ -33,3 +33,11 @@
     --_travel: 0s;
   }
 }
+
+/* High-contrast modes repaint backgrounds in the page's own colour, so the highlight needs an edge. */
+@media (forced-colors: active) {
+  .glider-highlight {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

@@ -41,14 +41,20 @@ Mark every row with `data-glider-row`, and take off the hover background your ro
 
 ## Menus and arrow keys
 
-By default Glider follows the pointer. Menus from Radix and Base UI mark the active item with `data-highlighted`, whether the mouse or the arrow keys got there. Follow that instead and one highlight serves both:
+By default Glider follows the pointer. Menus from Radix and Base UI mark the active item with `data-highlighted`, whether the mouse or the arrow keys got there. Follow that instead and one highlight serves both. Put Glider inside the popup, next to the items:
 
 ```tsx
-<Glider follow="highlight">
-  <Menu.Item data-glider-row="">Rename</Menu.Item>
-  <Menu.Item data-glider-row="">Duplicate</Menu.Item>
-</Glider>
+<DropdownMenu.Portal>
+  <DropdownMenu.Content>
+    <Glider follow="highlight">
+      <DropdownMenu.Item data-glider-row="">Rename</DropdownMenu.Item>
+      <DropdownMenu.Item data-glider-row="">Duplicate</DropdownMenu.Item>
+    </Glider>
+  </DropdownMenu.Content>
+</DropdownMenu.Portal>
 ```
+
+Wrapped around the portal instead, it can't see the items and does nothing.
 
 ## Props
 
@@ -78,13 +84,21 @@ Set any of these on the wrapper or anything above it:
 - **Gaps don't blink.** It waits 100ms before fading, long enough to cross the space between two rows.
 - **It never flies in.** The highlight fades in on the first row you touch and only glides after that.
 - **You can change your mind.** The movement is a CSS transition, so it turns around from wherever it is.
-- **Touch gets no highlight.** A tap would leave it stranded on a row.
+- **It keeps up with the list.** Rows can expand, move or disappear under the highlight, and it stays on the right one.
+- **Taps leave nothing behind.** When it follows the pointer, touch gets no highlight, because a tap would strand it on a row.
 - **Reduced motion.** It jumps from row to row instead of sliding.
+- **High contrast.** In Windows high-contrast themes it gets an outline, since the browser drops the tint there.
 - **Server rendering.** Safe in the Next.js App Router. The package marks itself as a client component.
+
+## In a scrolling list
+
+Put Glider inside the element that scrolls, not around it, so the highlight scrolls with the rows.
 
 ## When to skip it
 
 It only moves up and down, so it's for stacked rows, not grids or tab bars. For two or three rows, a plain background on each one does the job.
+
+It reads each row's place from the layout, so rows positioned with `transform` won't work. That includes most virtualised lists.
 
 Glider is a hover, not a focus style. Keep a visible `:focus-visible` outline on your links and buttons.
 
